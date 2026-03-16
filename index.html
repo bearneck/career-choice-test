@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>应届生职业选择测评 | 国企/公务员/大厂/外企</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 首页 */
+        .home-page {
+            padding: 60px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .main-title {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .desc {
+            font-size: 15px;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .start-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 18px 50px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+        }
+        
+        /* 问卷页 */
+        .quiz-page {
+            padding: 40px 30px;
+            background: linear-gradient(180deg, #fdfbfb 0%, #ebedee 100%);
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.4s ease;
+            border-radius: 10px;
+        }
+        
+        .question-card {
+            margin-bottom: 30px;
+        }
+        
+        .question-number {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            padding: 18px 20px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background: #f5f7ff;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e8ebff 100%);
+            box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+        }
+        
+        /* 结果页 */
+        .result-page {
+            padding: 40px 30px;
+            text-align: center;
+            background: linear-gradient(180deg, #fdfbfb 0%, #ebedee 100%);
+        }
+        
+        .result-badge {
+            font-size: 100px;
+            margin: 30px 0 20px;
+            animation: zoomIn 0.8s ease;
+        }
+        
+        @keyframes zoomIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .result-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .result-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .result-desc {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+        
+        .career-match {
+            text-align: left;
+            margin: 30px 0;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .match-item {
+            padding: 18px 20px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid #667eea;
+        }
+        
+        .match-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #667eea;
+        }
+        
+        .match-score {
+            display: inline-block;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        
+        .match-desc {
+            color: #666;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+        
+        .salary-info {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe5a0 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #856404;
+        }
+        
+        .action-btns {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-share {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+        }
+        
+        .btn-retry {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245,87,108,0.4);
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .disclaimer {
+            margin-top: 30px;
+            padding: 15px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 10px;
+            font-size: 13px;
+            color: #1565c0;
+        }
+        
+        @media (max-width: 600px) {
+            .main-title { font-size: 34px; }
+            .result-title { font-size: 28px; }
+            .result-badge { font-size: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div class="page active home-page" id="homePage">
+            <div class="logo">🎓💼</div>
+            <h1 class="main-title">应届生职业选择测评</h1>
+            <p class="subtitle">国企 / 公务员 / 大厂 / 外企</p>
+            <p class="desc">
+                毕业了不知道选什么工作？<br>
+                12道题帮你找到最适合的职业方向
+            </p>
+            <button class="start-btn" onclick="startTest()">开始测试</button>
+        </div>
+
+        <!-- 问卷页 -->
+        <div class="page quiz-page" id="quizPage">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            
+            <div class="question-card">
+                <div class="question-number" id="questionNumber">第 1/12 题</div>
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+        </div>
+
+        <!-- 结果页 -->
+        <div class="page result-page" id="resultPage">
+            <div class="result-badge" id="resultBadge">🎯</div>
+            <h2 class="result-title" id="resultTitle">职业匹配结果</h2>
+            <p class="result-subtitle" id="resultSubtitle">最适合你的职业类型</p>
+            <div class="result-desc" id="resultDesc"></div>
+            
+            <div class="career-match">
+                <div class="section-title">职业推荐排序</div>
+                <div id="careerRanking"></div>
+            </div>
+
+            <div class="action-btns">
+                <button class="action-btn btn-retry" onclick="resetTest()">重新测试</button>
+            </div>
+
+            <div class="disclaimer">
+                本测试基于职业心理学设计，结果仅供参考。<br>
+                最终选择还需结合个人实际情况和家庭背景。
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 问题库（12道题）
+        const QUESTIONS = [
+            {
+                id: 1,
+                text: "关于工作收入，你的态度是？",
+                dimension: "salary",
+                options: [
+                    { text: "高薪最重要，能多赚就多赚", career: "bigtech", score: 5 },
+                    { text: "收入稳定就好，不用特别高", career: "gov", score: 3 },
+                    { text: "希望有竞争力的薪资", career: "foreign", score: 4 },
+                    { text: "够花就行，不追求高薪", career: "soe", score: 2 }
+                ]
+            },
+            {
+                id: 2,
+                text: "你能接受的加班频率是？",
+                dimension: "overtime",
+                options: [
+                    { text: "996也能接受，年轻就该拼", career: "bigtech", score: 5 },
+                    { text: "偶尔加班可以，但不能常态化", career: "foreign", score: 3 },
+                    { text: "几乎不想加班，准点下班", career: "gov", score: 1 },
+                    { text: "能不加班就不加班", career: "soe", score: 2 }
+                ]
+            },
+            {
+                id: 3,
+                text: "你更看重工作的什么？",
+                dimension: "value",
+                options: [
+                    { text: "快速成长和职业发展", career: "bigtech", score: 5 },
+                    { text: "稳定性和长期保障", career: "gov", score: 5 },
+                    { text: "工作环境和企业文化", career: "foreign", score: 4 },
+                    { text: "不会轻易被裁员", career: "soe", score: 4 }
+                ]
+            },
+            {
+                id: 4,
+                text: "关于工作城市，你的想法是？",
+                dimension: "location",
+                options: [
+                    { text: "一定要去一线城市，机会更多", career: "bigtech", score: 4 },
+                    { text: "回老家或二线城市，离家近", career: "gov", score: 5 },
+                    { text: "大城市小城市都可以", career: "foreign", score: 3 },
+                    { text: "哪里有好机会就去哪", career: "bigtech", score: 3 }
+                ]
+            },
+            {
+                id: 5,
+                text: "你的性格更偏向？",
+                dimension: "personality",
+                options: [
+                    { text: "外向活跃，喜欢挑战", career: "bigtech", score: 4 },
+                    { text: "内敛稳重，不喜欢折腾", career: "gov", score: 4 },
+                    { text: "开放包容，适应性强", career: "foreign", score: 5 },
+                    { text: "随和低调，不争不抢", career: "soe", score: 4 }
+                ]
+            },
+            {
+                id: 6,
+                text: "毕业5年后，你希望自己是什么状态？",
+                dimension: "goal",
+                options: [
+                    { text: "职位晋升快，收入翻倍", career: "bigtech", score: 5 },
+                    { text: "有编制，生活稳定", career: "gov", score: 5 },
+                    { text: "有国际视野，技能全面", career: "foreign", score: 5 },
+                    { text: "工作轻松，有时间生活", career: "soe", score: 4 }
+                ]
+            },
+            {
+                id: 7,
+                text: "对于职场竞争，你的态度是？",
+                dimension: "competition",
+                options: [
+                    { text: "喜欢竞争，能激发斗志", career: "bigtech", score: 5 },
+                    { text: "不喜欢太激烈的竞争", career: "gov", score: 2 },
+                    { text: "适度竞争能接受", career: "foreign", score: 3 },
+                    { text: "更看重协作而非竞争", career: "soe", score: 3 }
+                ]
+            },
+            {
+                id: 8,
+                text: "关于工作节奏，你更喜欢？",
+                dimension: "pace",
+                options: [
+                    { text: "快节奏，充实有挑战", career: "bigtech", score: 5 },
+                    { text: "慢节奏，按部就班", career: "gov", score: 5 },
+                    { text: "节奏适中，张弛有度", career: "foreign", score: 4 },
+                    { text: "相对轻松，不要太忙", career: "soe", score: 4 }
+                ]
+            },
+            {
+                id: 9,
+                text: "你更倾向于？",
+                dimension: "career",
+                options: [
+                    { text: "技术/业务能力提升", career: "bigtech", score: 4 },
+                    { text: "稳定的职业保障", career: "gov", score: 5 },
+                    { text: "规范的职业发展路径", career: "foreign", score: 4 },
+                    { text: "不会有太大压力", career: "soe", score: 3 }
+                ]
+            },
+            {
+                id: 10,
+                text: "关于35岁职场危机，你怎么看？",
+                dimension: "age",
+                options: [
+                    { text: "年轻时多赚钱，35岁再说", career: "bigtech", score: 4 },
+                    { text: "选择没有年龄焦虑的工作", career: "gov", score: 5 },
+                    { text: "持续学习就不怕", career: "foreign", score: 3 },
+                    { text: "希望能一直干到退休", career: "soe", score: 4 }
+                ]
+            },
+            {
+                id: 11,
+                text: "你的风险承受能力？",
+                dimension: "risk",
+                options: [
+                    { text: "能接受高风险高回报", career: "bigtech", score: 5 },
+                    { text: "绝对不能接受不稳定", career: "gov", score: 5 },
+                    { text: "可以接受一定风险", career: "foreign", score: 3 },
+                    { text: "希望风险尽量小", career: "soe", score: 4 }
+                ]
+            },
+            {
+                id: 12,
+                text: "关于工作与生活的平衡？",
+                dimension: "balance",
+                options: [
+                    { text: "年轻时先以工作为主", career: "bigtech", score: 4 },
+                    { text: "必须有充足的个人时间", career: "gov", score: 5 },
+                    { text: "工作生活要平衡", career: "foreign", score: 4 },
+                    { text: "不想让工作占据全部生活", career: "soe", score: 4 }
+                ]
+            }
+        ];
+
+        // 职业类型定义
+        const CAREER_TYPES = {
+            bigtech: {
+                name: "互联网大厂",
+                emoji: "💻",
+                title: "高薪拼搏型 - 互联网大厂",
+                desc: "你适合去互联网大厂！能接受高强度工作，追求快速成长和高薪回报。年轻时多赚钱，技术能力提升快，虽然压力大但收获也大。适合冲劲足、想在一线城市打拼的人。",
+                pros: "薪资高、成长快、平台好、技术氛围浓",
+                cons: "加班多、压力大、35岁焦虑、可能被裁",
+                salary: "应届生: 20-40万/年（大厂SP可更高）",
+                advice: "技术岗优先选择，多学习保持竞争力，存钱很重要"
+            },
+            gov: {
+                name: "公务员/事业单位",
+                emoji: "🏛️",
+                title: "稳定至上型 - 公务员/事业单位",
+                desc: "你适合考公考编！追求稳定和长期保障，不喜欢高压竞争环境。虽然收入不是最高，但胜在稳定，没有35岁焦虑。适合想在老家发展、追求工作生活平衡的人。",
+                pros: "稳定、有保障、社会地位、福利好",
+                cons: "收入天花板低、晋升慢、相对清闲但也可能无聊",
+                salary: "应届生: 8-15万/年（含公积金等）",
+                advice: "尽早备考，一线城市竞争大，二三线更容易上岸"
+            },
+            foreign: {
+                name: "外企",
+                emoji: "🌍",
+                title: "国际化发展型 - 外企",
+                desc: "你适合去外企！看重工作环境和企业文化，追求规范的职业发展路径。外企注重work-life balance，流程规范，能学到国际化视野。适合英语好、喜欢多元文化的人。",
+                pros: "流程规范、重视平衡、国际视野、培训体系好",
+                cons: "晋升慢、薪资涨幅有限、部分外企在撤离中国",
+                salary: "应届生: 15-25万/年",
+                advice: "500强外企优先，提升英语能力，关注公司中国业务稳定性"
+            },
+            soe: {
+                name: "国企央企",
+                emoji: "🏢",
+                title: "舒适稳健型 - 国企央企",
+                desc: "你适合去国企央企！既想要一定的稳定性，又不想太拼。国企节奏相对轻松，福利不错，裁员风险小。适合不想太累、追求长期稳定的人。",
+                pros: "相对稳定、福利好、工作强度适中、不容易被裁",
+                cons: "收入中等、晋升看关系、部分国企比较僵化",
+                salary: "应届生: 10-20万/年（不同国企差异大）",
+                advice: "优先选择效益好的央企，避开夕阳产业"
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = {
+            bigtech: 0,
+            gov: 0,
+            foreign: 0,
+            soe: 0
+        };
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function startTest() {
+            currentQuestion = 0;
+            scores = { bigtech: 0, gov: 0, foreign: 0, soe: 0 };
+            showPage('quizPage');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const question = QUESTIONS[currentQuestion];
+            const progress = ((currentQuestion + 1) / QUESTIONS.length) * 100;
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('questionNumber').textContent = `第 ${currentQuestion + 1}/${QUESTIONS.length} 题`;
+            document.getElementById('questionText').textContent = question.text;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option.text;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function selectOption(optionIndex) {
+            const question = QUESTIONS[currentQuestion];
+            const selectedOption = question.options[optionIndex];
+            
+            // 更新分数
+            scores[selectedOption.career] += selectedOption.score;
+            
+            // 高亮选中项
+            document.querySelectorAll('.option').forEach((opt, idx) => {
+                opt.classList.remove('selected');
+                if (idx === optionIndex) {
+                    opt.classList.add('selected');
+                }
+            });
+            
+            // 延迟进入下一题
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < QUESTIONS.length) {
+                    renderQuestion();
+                } else {
+                    calculateResult();
+                }
+            }, 500);
+        }
+
+        function calculateResult() {
+            // 排序职业类型
+            const sortedCareers = Object.entries(scores)
+                .sort((a, b) => b[1] - a[1])
+                .map(([career, score]) => ({
+                    career,
+                    score,
+                    ...CAREER_TYPES[career]
+                }));
+            
+            const topCareer = sortedCareers[0];
+            
+            // 显示结果
+            document.getElementById('resultBadge').textContent = topCareer.emoji;
+            document.getElementById('resultTitle').textContent = topCareer.title;
+            document.getElementById('resultSubtitle').textContent = '根据你的性格和价值观分析';
+            document.getElementById('resultDesc').textContent = topCareer.desc;
+            
+            // 显示排序
+            const rankingHTML = sortedCareers.map((item, index) => {
+                const percentage = Math.round((item.score / 60) * 100);
+                return `
+                    <div class="match-item">
+                        <div class="match-title">
+                            ${index + 1}. ${item.name} ${item.emoji}
+                            <span class="match-score">匹配度 ${percentage}%</span>
+                        </div>
+                        <div class="match-desc">
+                            <strong>优势：</strong>${item.pros}<br>
+                            <strong>劣势：</strong>${item.cons}
+                        </div>
+                        <div class="salary-info">${item.salary}</div>
+                        ${index === 0 ? `<div class="match-desc" style="margin-top:10px;color:#667eea;"><strong>建议：</strong>${item.advice}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('careerRanking').innerHTML = rankingHTML;
+            
+            // 保存结果
+            window.currentResult = topCareer;
+            window.allRankings = sortedCareers;
+            
+            showPage('resultPage');
+        }
+
+        function resetTest() {
+            showPage('homePage');
+        }
+    </script>
+</body>
+</html>
